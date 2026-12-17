@@ -1,8 +1,8 @@
 // ─── Theme & Avatar State ───
 const html = document.documentElement;
 const THEME_ORDER = ['light', 'dusk', 'dark'];
-let savedTheme = localStorage.getItem('theme') || 'dark';
-if (!THEME_ORDER.includes(savedTheme)) savedTheme = 'dark';
+let savedTheme = localStorage.getItem('theme') || 'light';
+if (!THEME_ORDER.includes(savedTheme)) savedTheme = 'light';
 html.setAttribute('data-theme', savedTheme);
 let musicOn = false;
 
@@ -35,7 +35,7 @@ const avatarWrap = document.getElementById('themeToggle');
 const themeSwitchBtn = document.getElementById('themeSwitchBtn');
 
 function toggleTheme() {
-  const curr = html.getAttribute('data-theme') || 'dark';
+  const curr = html.getAttribute('data-theme') || 'light';
   const next = THEME_ORDER[(THEME_ORDER.indexOf(curr) + 1) % THEME_ORDER.length];
   html.setAttribute('data-theme', next);
   localStorage.setItem('theme', next);
@@ -68,7 +68,7 @@ function updateDynamicFavicon() {
   const ctx = c.getContext('2d');
   if (!ctx) return;
 
-  const theme = html.getAttribute('data-theme') || 'dark';
+  const theme = html.getAttribute('data-theme') || 'light';
   ctx.save();
   ctx.beginPath();
   ctx.arc(size / 2, size / 2, size / 2 - 2, 0, Math.PI * 2);
@@ -117,7 +117,7 @@ function updateDynamicFavicon() {
 faviconBaseImg.onload = updateDynamicFavicon;
 
 function updateThemeUI() {
-  const theme = html.getAttribute('data-theme') || 'dark';
+  const theme = html.getAttribute('data-theme') || 'light';
   const pill = document.getElementById('themeModeLabel');
   if (pill) {
     pill.textContent = theme === 'dark' ? 'halide' : theme === 'dusk' ? 'titanium' : 'blueberry';
@@ -426,7 +426,7 @@ window.initCelestialCanvas = function () {
 
     ctx.clearRect(0, 0, width, height);
 
-    const theme = html.getAttribute('data-theme') || 'dark';
+    const theme = html.getAttribute('data-theme') || 'light';
     const isDark = theme !== 'light';
     const ink = theme === 'dark'
       ? 'rgba(245, 242, 235, '
