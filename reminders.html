@@ -1,67 +1,184 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reminders — Himanshu Sharma</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Reminders - Himanshu Sharma</title>
   <meta name="description" content="Reminders to myself." />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=69" />
+  <link rel="icon" type="image/png" href="favicon-star.png?v=31" />
+  <link rel="apple-touch-icon" href="pfp.jpg" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
-<body>
 
+<body>
   <span class="side-text">Per Aspera, Ad Astra</span>
 
-  <div class="container">
-
-    <header>
-      <div class="header-left">
-        <div class="avatar-wrap" id="themeToggle" title="click to change theme">
-          <img src="avatar.png" alt="avatar" />
-        </div>
-        <div class="header-info">
-          <a href="index.html" class="site-name">Himanshu Sharma</a>
-          <div class="header-links">
-            <a href="https://github.com/Himanshucosmos" target="_blank" rel="noopener">GitHub</a>
-            <a href="mailto:himanshu.resilience@gmail.com">Email</a>
-            <a href="https://www.linkedin.com/in/himanshucosmos/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="resume.html">Resume</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-top-row">
+        <div class="identity-cluster">
+          <div class="avatar-wrap" id="themeToggle" title="Click to cycle avatar">
+            <img src="pfp.jpg" alt="Himanshu Sharma avatar" />
+          </div>
+          <div class="identity-meta">
+            <a href="index.html" class="site-name">Himanshu <em>Sharma</em></a>
+            <span class="status-pill">
+              <span class="status-dot"></span>
+              <span id="themeModeLabel">cosmos</span> · blr / del / sf
+            </span>
           </div>
         </div>
+        <div class="header-controls">
+          <button type="button" class="pill-btn theme-switch-btn" id="themeSwitchBtn"
+            title="Switch night / blueberry light theme">
+            <span class="theme-switch-icon" aria-hidden="true">☾</span>
+            <span id="themeSwitchLabel">night</span>
+          </button>
+          <button type="button" class="pill-btn" id="cmdkTrigger" title="Quick jump">
+            <span>jump</span>
+            <kbd>⌘K</kbd>
+          </button>
+        </div>
       </div>
-      <nav>
-        <a href="index.html">[About]</a>
-        <a href="projects.html">[Projects]</a>
-        <a href="articles.html">[Articles]</a>
-        <a href="poetry.html">[Poetry]</a>
-      </nav>
+
+      <div class="tab-rail-wrap">
+        <nav class="tab-rail" aria-label="Primary sections">
+          <a href="index.html" class="file-tab" data-section="space">
+            <span class="tab-prefix">.my</span>
+            <span class="tab-label">SPACE</span>
+          </a>
+          <a href="experience.html" class="file-tab" data-section="experience">
+            <span class="tab-prefix">.my</span>
+            <span class="tab-label">EXPERIENCE</span>
+          </a>
+          <a href="projects.html" class="file-tab" data-section="projects">
+            <span class="tab-prefix">.my</span>
+            <span class="tab-label">PROJECTS</span>
+          </a>
+          <a href="articles.html" class="file-tab file-tab--active" data-section="garden">
+            <span class="tab-prefix">.my</span>
+            <span class="tab-label">GARDEN</span>
+          </a>
+        </nav>
+      </div>
     </header>
 
-    <hr class="header-rule" />
+    <main class="site-main">
+      <div class="page-header-block">
+        <h1 class="page-title"><em>/</em>reminders</h1>
+        <span class="page-aside-note">notes pinned against drift.</span>
+      </div>
 
-    <main>
-      <h3>Things I want to be reminded of:</h3>
-      <ul class="link-list reminders-list">
-        <li>When you feel unmotivated, don't stop to rest and wait for energy to return. Instead, read articles, review your notes, or watch inspiring videos. These small actions can reignite your motivation and help you get back on track.</li>
-        <li>The brain gets more dopamine from planning than doing. That's why people have multiple ideas but zero implementations.</li>
-        <li>Notice what you link pleasure to, Notice what you link pain to.</li>
-        <li>Goals are for people who care about winning once. Systems are for people who care about winning repeatedly.</li>
-        <li>Excellence doesn't come naturally, it is built through practice.</li>
-        <li>"Preparing to do the thing isn't doing the thing. Scheduling time to do the thing isn't doing the thing. Making a to-do list for the thing isn't doing the thing. Telling people you're going to do the thing isn't doing the thing. Hating on yourself for not doing the thing isn't doing the thing. Hating on other people who have done the thing isn't doing the thing. Fantasizing about all of the adoration you'll receive once you do the thing isn't doing the thing. Reading about how to do the thing isn't doing the thing. Reading about how other people did the thing isn't doing the thing. The only thing that is doing the thing is doing the thing."</li>
-        <li>"What if laziness is nothing but a habit of thinking about the effort instead of thinking about the outcome? What if you could reverse laziness by simply developing a habit of thinking more about the delicious food that you'd like to enjoy instead of how long it would take you to get up and go get it? But the real question is, if you were to test this at home and try to see if you can think more about the good outcome and less about the work, would you get it done? Why is it that people have a second child? Why does a woman who goes through this awful, awful childbirth have a second child? Don't they always say the same thing? If I remembered how bad this was, I wouldn't do it again. Right? So the not thinking about the effort is vital to actually the survival of humanity. If we focused on how hard it was to have a family, you just wouldn't do it. Or you do too little of it. But if you focus on how awesome it would be to have a family, well, there you go."</li>
-      </ul>
+      <div class="garden-subnav" aria-label="Garden sections">
+        <a href="articles.html" class="garden-pill">Articles</a>
+        <a href="poetry.html" class="garden-pill">Poetry</a>
+        <a href="books.html" class="garden-pill">/books</a>
+        <a href="drinks.html" class="garden-pill">/drinks</a>
+        <a href="taste.html" class="garden-pill">/taste</a>
+        <a href="log.html" class="garden-pill">/log</a>
+        <a href="reminders.html" class="garden-pill active">/reminders</a>
+      </div>
+
+      <div class="garden-narrow">
+        <h2 class="garden-section-heading">Things I want to be reminded of:</h2>
+        <ul class="link-list reminders-list">
+          <li>When you feel unmotivated, don't stop to rest and wait for energy to return. Instead, read articles,
+            review your notes, or watch inspiring videos. These small actions can reignite your motivation and help you
+            get back on track.</li>
+          <li>The brain gets more dopamine from planning than doing. That's why people have multiple ideas but zero
+            implementations.</li>
+          <li>Notice what you link pleasure to, Notice what you link pain to.</li>
+          <li>Goals are for people who care about winning once. Systems are for people who care about winning
+            repeatedly.</li>
+          <li>Excellence doesn't come naturally, it is built through practice.</li>
+          <li>"Preparing to do the thing isn't doing the thing. Scheduling time to do the thing isn't doing the thing.
+            Making a to-do list for the thing isn't doing the thing. Telling people you're going to do the thing isn't
+            doing the thing. Hating on yourself for not doing the thing isn't doing the thing. Hating on other people
+            who have done the thing isn't doing the thing. Fantasizing about all of the adoration you'll receive once
+            you do the thing isn't doing the thing. Reading about how to do the thing isn't doing the thing. Reading
+            about how other people did the thing isn't doing the thing. The only thing that is doing the thing is doing
+            the thing."</li>
+          <li>"What if laziness is nothing but a habit of thinking about the effort instead of thinking about the
+            outcome? What if you could reverse laziness by simply developing a habit of thinking more about the
+            delicious food that you'd like to enjoy instead of how long it would take you to get up and go get it? But
+            the real question is, if you were to test this at home and try to see if you can think more about the good
+            outcome and less about the work, would you get it done? Why is it that people have a second child? Why does
+            a woman who goes through this awful, awful childbirth have a second child? Don't they always say the same
+            thing? If I remembered how bad this was, I wouldn't do it again. Right? So the not thinking about the effort
+            is vital to actually the survival of humanity. If we focused on how hard it was to have a family, you just
+            wouldn't do it. Or you do too little of it. But if you focus on how awesome it would be to have a family,
+            well, there you go."</li>
+        </ul>
+      </div>
     </main>
 
-    <div class="music-section">
-      <hr style="margin-bottom: 20px;" />
-      <button class="music-toggle" id="musicToggle">music?</button>
-    </div>
+    <footer class="site-footer">
+      <h2 class="footer-headline">
+        more of me, elsewhere.<br />
+        <em>let's talk.</em>
+      </h2>
 
+      <div class="ascii-socials">
+        <a href="mailto:himanshu.resilience@gmail.com" class="ascii-social-link">
+          <span class="micro-label">(EMAIL)</span>
+          <pre class="ascii-art-block" aria-hidden="true">███╗   ███╗
+████╗ ████║
+██╔████╔██║
+██║╚██╔╝██║
+██║ ╚═╝ ██║</pre>
+        </a>
+        <a href="https://github.com/Himanshucosmos" target="_blank" rel="noopener" class="ascii-social-link">
+          <span class="micro-label">(GITHUB)</span>
+          <pre class="ascii-art-block" aria-hidden="true"> ██████╗ ██╗
+██╔════╝ ██║
+██║  ███╗██║
+██║   ██║██║
+╚██████╔╝██║</pre>
+        </a>
+        <a href="https://www.linkedin.com/in/himanshucosmos/" target="_blank" rel="noopener" class="ascii-social-link">
+          <span class="micro-label">(LINKEDIN)</span>
+          <pre class="ascii-art-block" aria-hidden="true">██╗███╗   ██╗
+██║████╗  ██║
+██║██╔██╗ ██║
+██║██║╚██╗██║
+██║██║ ╚████║</pre>
+        </a>
+        <a href="https://x.com/himanshucosmos" target="_blank" rel="noopener" class="ascii-social-link">
+          <span class="micro-label">(X)</span>
+          <pre class="ascii-art-block" aria-hidden="true">██╗  ██╗
+╚██╗██╔╝
+ ╚███╔╝ 
+ ██╔██╗ 
+██╔╝ ██╗</pre>
+        </a>
+        <a href="Himanshu_Resume_Product.pdf?v=63" target="_blank" rel="noopener" class="ascii-social-link">
+          <span class="micro-label">(RESUME)</span>
+          <pre class="ascii-art-block" aria-hidden="true">██████╗ ██╗   ██╗
+██╔════╝██║   ██║
+██║     ██║   ██║
+██║     ╚██╗ ██╔╝
+╚██████╗ ╚████╔╝</pre>
+        </a>
+      </div>
 
+      <div class="footer-bottom-row">
+        <span>Per Aspera, Ad Astra · Himanshu Sharma</span>
+        <div class="footer-garden-links">
+          <a href="books.html">/books</a>
+          <a href="drinks.html">/drinks</a>
+          <a href="taste.html">/taste</a>
+          <a href="log.html">/log</a>
+          <a href="reminders.html">/reminders</a>
+          <a href="poetry.html">/poetry</a>
+        </div>
+      </div>
+    </footer>
   </div>
 
-  <script src="data.js"></script>
-  <script src="theme.js"></script>
-<audio id="bgMusic" preload="auto"></audio>
+  <script src="data.js?v=71"></script>
+  <script src="theme.js?v=69"></script>
 </body>
+
 </html>

@@ -3,175 +3,284 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Himanshu Sharma</title>
-  <meta name="description" content="about me + some projects + my thoughts and poems." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/gif" href="favicon.gif" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Himanshu Sharma - .my SPACE</title>
+  <meta name="description" content="Builder, Founder's Office generalist, Rust learner, house DJ. Projects, writing, poetry, and digital garden." />
+  <link rel="stylesheet" href="style.css?v=69" />
+  <link rel="icon" type="image/png" href="favicon-star.png?v=16" />
+  <link rel="apple-touch-icon" href="pfp.jpg" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 
 <body>
+  <span class="side-text">Per Aspera, Ad Astra</span>
 
-  <!-- Hidden Easter Egg GIFs Track -->
-  <div class="index-layout">
-    <div class="left-sidebar">
-      <div class="hidden-zone zone-1">
-        <img src="Kimi no Na wa_.gif" alt="hidden gif 1" />
-      </div>
-      <div class="hidden-zone zone-2">
-        <img src="Samurai Champloo - Jin.gif" alt="hidden gif 2" />
-      </div>
-      <div class="hidden-zone zone-3">
-        <img src="Canute King Canute GIF - Canute King canute Canute vinland saga - 探索與分享 GIF.gif" alt="hidden gif 3" />
-      </div>
-      <div class="hidden-zone zone-4">
-        <img src="World of Our Fantasy.gif" alt="hidden gif 4" />
-      </div>
-      <div class="hidden-zone zone-5">
-        <img src="read gachiakuta.gif" alt="hidden gif 5" />
-      </div>
-    </div>
-
-    <!-- Right edge vertical text -->
-    <span class="side-text">Per Aspera, Ad Astra</span>
-
-    <!-- Music album art (hidden until toggled) -->
-    <div class="music-album-art" id="musicArt">
-      <img src="music1.png" alt="album art" />
-    </div>
-
-    <div class="container">
-
-    <header>
-      <div class="header-left">
-        <div class="avatar-wrap" id="themeToggle" title="click to change theme">
-          <img src="avatar.png" alt="avatar" />
-        </div>
-        <div class="header-info">
-          <a href="index.html" class="site-name">Himanshu Sharma</a>
-          <div class="header-links">
-            <a href="https://github.com/Himanshucosmos" target="_blank" rel="noopener">GitHub</a>
-            <a href="mailto:himanshu.resilience@gmail.com">Email</a>
-            <a href="https://www.linkedin.com/in/himanshucosmos/" target="_blank" rel="noopener">LinkedIn</a>
-            
-            <a href="resume.html">Resume</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-top-row">
+        <div class="identity-cluster">
+          <div class="avatar-wrap" id="themeToggle" title="Click to cycle avatar">
+            <img src="pfp.jpg" alt="Himanshu Sharma avatar" />
+          </div>
+          <div class="identity-meta">
+            <a href="index.html" class="site-name">Himanshu <em>Sharma</em></a>
+            <span class="status-pill">
+              <span class="status-dot"></span>
+              <span id="themeModeLabel">cosmos</span> · blr / del / sf
+            </span>
           </div>
         </div>
+        <div class="header-controls">
+          <button type="button" class="pill-btn theme-switch-btn" id="themeSwitchBtn" title="Switch night / blueberry light theme">
+            <span class="theme-switch-icon" aria-hidden="true">☾</span>
+            <span id="themeSwitchLabel">night</span>
+          </button>
+          <button type="button" class="pill-btn" id="cmdkTrigger" title="Quick jump">
+            <span>jump</span>
+            <kbd>⌘K</kbd>
+          </button>
+        </div>
       </div>
-      <nav>
-        <a href="index.html" class="active">[About]</a>
-        <a href="projects.html">[Projects]</a>
-        <a href="articles.html">[Articles]</a>
-        <a href="poetry.html">[Poetry]</a>
-      </nav>
+
+      <div class="tab-rail-wrap">
+        <nav class="tab-rail" aria-label="Primary sections">
+          <a href="index.html" class="file-tab file-tab--active" data-section="space">
+            <span class="tab-prefix">.my</span>
+            <span class="tab-label">SPACE</span>
+          </a>
+          <a href="experience.html" class="file-tab" data-section="experience">
+            <span class="tab-prefix">.my</span>
+            <span class="tab-label">EXPERIENCE</span>
+          </a>
+          <a href="projects.html" class="file-tab" data-section="projects">
+            <span class="tab-prefix">.my</span>
+            <span class="tab-label">PROJECTS</span>
+          </a>
+          <a href="articles.html" class="file-tab" data-section="garden">
+            <span class="tab-prefix">.my</span>
+            <span class="tab-label">GARDEN</span>
+          </a>
+        </nav>
+      </div>
     </header>
 
-    <hr class="header-rule" />
+    <main class="site-main">
+      <!-- Hero Section with Editorial Composition & Celestial ASCII Canvas -->
+      <section class="space-hero">
+        <div class="hero-meta-strip">
+          <div class="hero-meta-left">
+            <span class="micro-label">✦ EDITION 02</span>
+            <span class="micro-label">PER ASPERA, AD ASTRA</span>
+            <button type="button" class="core-drill-btn" id="coreDrillToggle" title="Ignite Core Drill (Spiral Galaxy Mode)" aria-pressed="false" data-cursor="drill">
+              <svg viewBox="0 0 18 18" class="core-drill-icon" aria-hidden="true">
+                <polygon points="9,1.5 14.5,10 9,16.5 3.5,10" fill="currentColor" opacity="0.92" />
+                <path d="M5 8.5 L13 10.2 M6.2 11.8 L11.8 13" stroke="var(--bg)" stroke-width="1.15" stroke-linecap="round" />
+              </svg>
+              <span class="core-drill-label">DRILL</span>
+            </button>
+          </div>
+          <div class="hero-meta-right">
+            <span class="hero-live-clock" id="blrClock">BLR · --:-- IST</span>
+            <span class="hero-meta-sep" aria-hidden="true">·</span>
+            <span class="hero-visitor-count" id="visitorCount">VISITS · --</span>
+          </div>
+        </div>
 
-    <main>
-      <div class="bio">
-        <p>
-          Hi, my name is Himanshu. This story starts with me running away from home at the
-          age of 18. I did my schooling at a good school in Delhi, but things didn't
-          go as well as anticipated, and I moved to Bengaluru with one handbag, two sets
-          of clothes, and some books inside. The moment I stepped into Bengaluru, I thought
-          about what to do. I was a skinny, underconfident guy who had nothing with him.
-          I enrolled myself in a tier-100 college, and started doing door-to-door sales to
-          support my education and living (1st semester).
-        </p>
-        <p>
-          In 2nd semester, I became a recruiter on the night shift (7 pm to 4:30 am). With this,
-          I used to manage college in the morning. At this point, I was living in a PG with a roommate
-          who hardly knew English. I remember I used to sleep in class, and people used to think
-          I was weird as I used to score well because my majors were Physics and CS. I used to rawdog
-          job and college together; on weekdays I used to sleep at 5, wake up at 8, go to college at 9,
-          and then again work as a recruiter at 7, and study on weekends. This experience taught me a lot
-          of things, but I was compromising my health. It continued until the 4th semester.
-        </p>
-        <p>
-          In 5th semester, I started doing lead generation, on the night shift again, but within 3 months
-          the company got dissolved. The rent was due, and I didn't know what to do. I joined as an SDR again
-          in a good company and met some good people. By now, I had so much confidence that passing an interview
-          was easy for me; the recruiter experience finally paid off, and I became competent in communication.
-          In the 6th semester, I cleared my backlogs from the 3rd and 4th semesters that were eating me inside, as I
-          tasted
-          failure for the first time. In 6th sem, I started doing bartending on weekends. It was paying well, so
-          I just focused on getting good marks in Quantum Mechanics, as it was too difficult along with Nuclear Physics.
-          I finally graduated with an 8.15 CGPA, as it was a 4-year degree (NEP).
-        </p>
-        <p>
-          In 7th sem, I joined an upskilling firm for web developers (it was funded by the college itself).
-          I felt stifled there, and after 4 months, I dropped it.
-          I felt my power is to close deals, as it includes a lot of communication skills,
-          creative ways to use words, and storytelling, which is my forte.
-          I joined a YC startup; for the initial 6 months I did an internship, which turned into a full-time role, but
-          after 3 months in full - time , I left
-          because my ideals were not aligning. After that, I did operations in a blockchain company, learned Rust,
-          and did some programming. With the advent of vibe coding, things became easy too.
-        </p>
-        <p>
-          All this time, I only worked with fintechs and got a lot of ideas about finance and how tech enhances aspects
-          of
-          life everywhere. I did a lot of FAFO. I sometimes regret that I suffered this much for no reason, but anyone
-          who is in the same condition should not fear it; in fact, it makes you stronger. With time, the dots start
-          connecting.
-          In between, I also failed two startups. Sometimes I didn't even have money to buy a Maggi packet, but I feel
-          grateful
-          for
-          everything right now. Life is stable; I do bartending on weekends, modeling, play house music as a DJ, and am
-          now
-          working
-          in a Founder's Office (Generalist role).
-        </p>
-        <p>
-          For the past few years, the truth has been staring me right in the face. We spend our whole lives running, chasing answers, trying to reach some destination that doesn't really exist. We try to do everything, yet we end up feeling like we're doing nothing. I don't have it all figured out, but I know my intention. Beyond the struggles, beyond the milestones, what I really want is to look up. To understand the sky, the moon, and everything in between.
-        </p>
-        <p>
-          When I ran away from home at 18, I wanted to put a dent in the universe. I wanted to be everything, know everyone, build a palace of dreams in my own mind. Then the world tapped me on the shoulder and said, "You have to pick just one path." It's a sad reality, isn't it? The dogma of society demanding your conformity. I saw it coming, and I flat-out refused. I might fail, but I am not going to follow the herd. People tell you the market needs specialists, people who are exceptionally good at one narrow thing. That might be true. But I am not going to oblige.
-        </p>
-        <p>
-          I don't call myself a polymath, but maybe that's where I'm heading. From mixing drinks behind a bar and spinning house music to writing Rust code and closing deals—how could I possibly compress all of that into one box? I am not my job. I am not my degree. I'm just me.
-        </p>
-        <p>
-          Creativity is just connecting things. And you can't connect the dots looking forward; you can only connect them looking backwards. For the longest time, I thought I had to force all my passions into a single point. I tried forcing it, jumping between startups and fintechs, hitting a wall every time. I thought something was wrong with me. But looking back, it all makes sense. You don't have to choose. You can be no one, and you can be everyone.
-        </p>
-        <p>
-          I've always had a profound respect for the crazy ones—the misfits, the rebels, the people who actually built things. The ones who changed the way we live. The people who made it weren't just smart; they were willing to pour an insane, unrealistic amount of time into their craft. That is true intelligence. It's the act of creation. The resilience of a soul. There is a deep, profound satisfaction in making something insanely great, something durable.
-        </p>
-        <p>
-          The people I look up to—the ones who shaped my worldview—they weren't normal. You can't just be normal, but you can't fake being unique either. Life is a canvas, a beautiful, continuous piece of art where every single thing you do contributes to the final picture.
-        </p>
-        <p>
-          So the question is: Who are you? Who am I?
-        </p>
-        <p>
-          Your time is limited, so don't waste it living someone else's life. Don't let the noise of others' opinions drown out your own inner voice. Be authentic to yourself. Have the courage to follow your heart and intuition. They somehow already know what you truly want to become. Everything else is secondary.<br><br>
-          Per Aspera, Ad Astra!!!
-        </p>
-      </div>
+        <div class="hero-canvas-wrap" aria-hidden="true">
+          <canvas id="celestialCanvas"></canvas>
+        </div>
 
-      <div class="bottom-links">
-        <a href="kbase.html">/kBase</a>
-        <a href="log.html">/log</a>
-        <a href="reminders.html">/reminders</a>
-      </div>
+        <div class="hero-kicker">hey, this is</div>
+        <h1 class="space-headline">
+          <em>himanshu.</em>
+        </h1>
+        <p class="hero-substatement">
+          stay hungry. <em>stay foolish.</em>
+          <span class="hero-quote-attr">steve jobs · whole earth catalog</span>
+        </p>
+
+        <div class="role-strip">
+          <div class="role-chips" role="tablist" aria-label="Disciplines">
+            <button type="button" class="role-chip active" data-insight="zintlr · building outbound infra &amp; internal tools inside the founder's office.">01 zintlr</button>
+            <button type="button" class="role-chip" data-insight="systems · rust, c, lc-3 virtual machines &amp; verilog rabbit holes.">02 rust &amp; silicon</button>
+            <button type="button" class="role-chip" data-insight="indiranagar social · spinning house sets when the room wants rhythm.">03 house sets</button>
+            <button type="button" class="role-chip" data-insight="knowhere · pouring drinks on weekends since 5th sem, a quiet study in people.">04 behind the bar</button>
+          </div>
+          <div class="role-insight" id="roleInsight">
+            zintlr · building outbound infra &amp; internal tools inside the founder's office.
+          </div>
+        </div>
+
+        <a href="#manifest-start" class="scroll-cue">
+          <span class="scroll-cue-star">✦</span>
+          <span>into the cosmos ↓</span>
+        </a>
+      </section>
+
+      <!-- Editorial Manifesto Split + Expandable Full Story -->
+      <section class="manifest-block" id="manifest-start">
+        <div class="manifest-grid">
+          <aside class="manifest-aside">
+            <span class="micro-label">(00) THE SHORT VERSION</span>
+            <ul class="manifest-stats">
+              <li>18 → bengaluru, 1 bag</li>
+              <li>8.15 cgpa · physics &amp; cs</li>
+              <li>13 roles · 4 shipped</li>
+            </ul>
+          </aside>
+
+          <div>
+            <p class="manifest-text">
+              i ran away from home at 18 with one handbag, funded a physics &amp; cs degree through door-to-door sales, night-shift recruiting, and weekend bartending, wrote rust at a blockchain company, and worked at a yc startup. today i operate in a founder's office by day, spin house music and tend bar by weekend, and refuse to compress myself into a single box.
+            </p>
+
+            <div class="manifest-actions">
+              <button type="button" class="story-toggle-btn" id="storyToggleBtn">
+                read the full 18 → now story ↓
+              </button>
+              <a href="experience.html" class="micro-label">or view timeline (01-13) ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-drawer" id="storyDrawer">
+          <div class="story-chapter">(01) DELHI → BENGALURU</div>
+          <p>
+            Hi, my name is Himanshu. This story starts with me running away from home at the age of 18. I did my schooling at a good school in Delhi, but things didn't go as well as anticipated, and I moved to Bengaluru with one handbag, two sets of clothes, and some books inside. The moment I stepped into Bengaluru, I thought about what to do. I was a skinny, underconfident guy who had nothing with him. I enrolled myself in a tier-100 college, and started doing door-to-door sales to support my education and living (1st semester).
+          </p>
+
+          <div class="story-chapter">(02) NIGHT SHIFTS, BACKLOGS &amp; QUANTUM</div>
+          <p>
+            In 2nd semester, I became a recruiter on the night shift (7 pm to 4:30 am). With this, I used to manage college in the morning. At this point, I was living in a PG with a roommate who hardly knew English. I remember I used to sleep in class, and people used to think I was weird as I used to score well because my majors were Physics and CS. I used to rawdog job and college together; on weekdays I used to sleep at 5, wake up at 8, go to college at 9, and then again work as a recruiter at 7, and study on weekends. This experience taught me a lot of things, but I was compromising my health. It continued until the 4th semester.
+          </p>
+          <p>
+            In 5th semester, I started doing lead generation, on the night shift again, but within 3 months the company got dissolved. The rent was due, and I didn't know what to do. I joined as an SDR again in a good company and met some good people. By now, I had so much confidence that passing an interview was easy for me; the recruiter experience finally paid off, and I became competent in communication. In the 6th semester, I cleared my backlogs from the 3rd and 4th semesters that were eating me inside, as I tasted failure for the first time. In 6th sem, I started doing bartending on weekends. It was paying well, so I just focused on getting good marks in Quantum Mechanics, as it was too difficult along with Nuclear Physics. I finally graduated with an 8.15 CGPA, as it was a 4-year degree (NEP).
+          </p>
+
+          <div class="story-chapter">(03) STARTUPS, RUST &amp; FOUNDER'S OFFICE</div>
+          <p>
+            In 7th sem, I joined an upskilling firm for web developers (it was funded by the college itself). I felt stifled there, and after 4 months, I dropped it. I felt my power is to close deals, as it includes a lot of communication skills, creative ways to use words, and storytelling, which is my forte. I joined a YC startup; for the initial 6 months I did an internship, which turned into a full-time role, but after 3 months in full-time, I left because my ideals were not aligning. After that, I did operations in a blockchain company, learned Rust, and did some programming. With the advent of vibe coding, things became easy too.
+          </p>
+          <p>
+            All this time, I only worked with fintechs and got a lot of ideas about finance and how tech enhances aspects of life everywhere. I did a lot of FAFO. I sometimes regret that I suffered this much for no reason, but anyone who is in the same condition should not fear it; in fact, it makes you stronger. With time, the dots start connecting. In between, I also failed two startups. Sometimes I didn't even have money to buy a Maggi packet, but I feel grateful for everything right now. Life is stable; I do bartending on weekends, modeling, play house music as a DJ, and am now working in a Founder's Office (Generalist role).
+          </p>
+
+          <div class="story-chapter">(04) PER ASPERA, AD ASTRA</div>
+          <p>
+            For the past few years, the truth has been staring me right in the face. We spend our whole lives running, chasing answers, trying to reach some destination that doesn't really exist. We try to do everything, yet we end up feeling like we're doing nothing. I don't have it all figured out, but I know my intention. Beyond the struggles, beyond the milestones, what I really want is to look up. To understand the sky, the moon, and everything in between.
+          </p>
+          <p>
+            When I ran away from home at 18, I wanted to put a dent in the universe. I wanted to be everything, know everyone, build a palace of dreams in my own mind. Then the world tapped me on the shoulder and said, "You have to pick just one path." It's a sad reality, isn't it? The dogma of society demanding your conformity. I saw it coming, and I flat-out refused. I might fail, but I am not going to follow the herd. People tell you the market needs specialists, people who are exceptionally good at one narrow thing. That might be true. But I am not going to oblige.
+          </p>
+          <p>
+            I don't call myself a polymath, but maybe that's where I'm heading. From mixing drinks behind a bar and spinning house music to writing Rust code and closing deals - how could I possibly compress all of that into one box? I am not my job. I am not my degree. I'm just me.
+          </p>
+          <p>
+            Creativity is just connecting things. And you can't connect the dots looking forward; you can only connect them looking backwards. For the longest time, I thought I had to force all my passions into a single point. I tried forcing it, jumping between startups and fintechs, hitting a wall every time. I thought something was wrong with me. But looking back, it all makes sense. You don't have to choose. You can be no one, and you can be everyone.
+          </p>
+          <p>
+            I've always had a profound respect for the crazy ones - the misfits, the rebels, the people who actually built things. The ones who changed the way we live. The people who made it weren't just smart; they were willing to pour an insane, unrealistic amount of time into their craft. That is true intelligence. It's the act of creation. The resilience of a soul. There is a deep, profound satisfaction in making something insanely great, something durable.
+          </p>
+          <p>
+            The people I look up to - the ones who shaped my worldview - they weren't normal. You can't just be normal, but you can't fake being unique either. Life is a canvas, a beautiful, continuous piece of art where every single thing you do contributes to the final picture.
+          </p>
+          <p>
+            So the question is: Who are you? Who am I? Your time is limited, so don't waste it living someone else's life. Don't let the noise of others' opinions drown out your own inner voice. Be authentic to yourself. Have the courage to follow your heart and intuition. They somehow already know what you truly want to become. Everything else is secondary.<br /><br />
+            Per Aspera, Ad Astra!!!
+          </p>
+        </div>
+      </section>
+
+      <!-- Wall of Fame (Interactive Artifact Grid + Frosted-Glass Popover) -->
+      <section class="wall-section" aria-labelledby="wall-title">
+        <h2 class="section-heading" id="wall-title">wall of <em>fame</em></h2>
+        <p class="section-subcopy">things, people, music, physics, film &amp; books i carry with me. click on something.</p>
+
+        <div class="wall-grid" id="wall-grid"></div>
+
+        <div class="wall-popover" id="wall-popover" role="region" aria-live="polite">
+          <div class="wall-popover-actions">
+            <button type="button" class="wall-popover-nav" data-wall-step="-1" aria-label="Previous item">‹</button>
+            <button type="button" class="wall-popover-nav" data-wall-step="1" aria-label="Next item">›</button>
+            <button type="button" class="wall-popover-close" aria-label="Close card">×</button>
+          </div>
+          <div class="wall-popover-thumb"></div>
+          <div class="wall-popover-body">
+            <div class="micro-label wall-popover-label"></div>
+            <h3 class="wall-popover-title"></h3>
+            <p class="wall-popover-note"></p>
+            <a class="wall-popover-link" target="_blank" rel="noopener noreferrer" hidden></a>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <div class="music-section">
-      <hr style="margin-bottom: 20px;" />
-      <button class="music-toggle" id="musicToggle">music?</button>
-      <br />
-      <a href="https://downloads.khinsider.com/game-soundtracks/album/your-name-arrange-2017" target="_blank"
-        rel="noopener" class="music-link">your name arrange 2017</a>
-    </div>
+    <footer class="site-footer">
+      <h2 class="footer-headline">
+        more of me, elsewhere.<br />
+        <em>let's talk.</em>
+      </h2>
 
-  </div><!-- end .container -->
-  </div><!-- end .index-layout -->
+      <div class="ascii-socials">
+        <a href="mailto:himanshu.resilience@gmail.com" class="ascii-social-link">
+          <span class="micro-label">(EMAIL)</span>
+          <pre class="ascii-art-block" aria-hidden="true">███╗   ███╗
+████╗ ████║
+██╔████╔██║
+██║╚██╔╝██║
+██║ ╚═╝ ██║</pre>
+        </a>
+        <a href="https://github.com/Himanshucosmos" target="_blank" rel="noopener" class="ascii-social-link">
+          <span class="micro-label">(GITHUB)</span>
+          <pre class="ascii-art-block" aria-hidden="true"> ██████╗ ██╗
+██╔════╝ ██║
+██║  ███╗██║
+██║   ██║██║
+╚██████╔╝██║</pre>
+        </a>
+        <a href="https://www.linkedin.com/in/himanshucosmos/" target="_blank" rel="noopener" class="ascii-social-link">
+          <span class="micro-label">(LINKEDIN)</span>
+          <pre class="ascii-art-block" aria-hidden="true">██╗███╗   ██╗
+██║████╗  ██║
+██║██╔██╗ ██║
+██║██║╚██╗██║
+██║██║ ╚████║</pre>
+        </a>
+        <a href="https://x.com/himanshucosmos" target="_blank" rel="noopener" class="ascii-social-link">
+          <span class="micro-label">(X)</span>
+          <pre class="ascii-art-block" aria-hidden="true">██╗  ██╗
+╚██╗██╔╝
+ ╚███╔╝ 
+ ██╔██╗ 
+██╔╝ ██╗</pre>
+        </a>
+        <a href="Himanshu_Resume_Product.pdf?v=63" target="_blank" rel="noopener" class="ascii-social-link">
+          <span class="micro-label">(RESUME)</span>
+          <pre class="ascii-art-block" aria-hidden="true">██████╗ ██╗   ██╗
+██╔════╝██║   ██║
+██║     ██║   ██║
+██║     ╚██╗ ██╔╝
+╚██████╗ ╚████╔╝</pre>
+        </a>
+      </div>
 
-  <audio id="bgMusic" preload="auto"></audio>
-  <script src="data.js?v=2"></script>
-  <script src="theme.js"></script>
+      <div class="footer-bottom-row">
+        <span>Per Aspera, Ad Astra · Himanshu Sharma</span>
+        <div class="footer-garden-links">
+          <a href="books.html">/books</a>
+          <a href="drinks.html">/drinks</a>
+          <a href="taste.html">/taste</a>
+          <a href="log.html">/log</a>
+          <a href="reminders.html">/reminders</a>
+          <a href="poetry.html">/poetry</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Persistent Audio Dock & Album Art -->
+  <script src="data.js?v=71"></script>
+  <script src="theme.js?v=69"></script>
 </body>
 
 </html>

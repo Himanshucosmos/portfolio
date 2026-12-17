@@ -3,65 +3,155 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resume — Himanshu Sharma</title>
-  <meta name="description" content="Not looking to become a slave." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/gif" href="favicon.gif" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Resume - Himanshu Sharma</title>
+  <meta name="description" content="Himanshu Sharma resume and CV: product, GTM, systems." />
+  <link rel="stylesheet" href="style.css?v=69" />
+  <link rel="icon" type="image/png" href="favicon-star.png?v=31" />
+  <link rel="apple-touch-icon" href="pfp.jpg" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 
 <body>
-
   <span class="side-text">Per Aspera, Ad Astra</span>
 
-  <div class="container">
-
-    <header>
-      <div class="header-left">
-        <div class="avatar-wrap" id="themeToggle" title="click to change theme">
-          <img src="avatar.png" alt="avatar" />
-        </div>
-        <div class="header-info">
-          <a href="index.html" class="site-name">Himanshu Sharma</a>
-          <div class="header-links">
-            <a href="https://github.com/Himanshucosmos" target="_blank" rel="noopener">GitHub</a>
-            <a href="mailto:himanshu.resilience@gmail.com">Email</a>
-            <a href="https://www.linkedin.com/in/himanshucosmos/" target="_blank" rel="noopener">LinkedIn</a>
-            
-            <a href="resume.html">Resume</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-top-row">
+        <div class="identity-cluster">
+          <div class="avatar-wrap" id="themeToggle" title="Click to cycle avatar">
+            <img src="pfp.jpg" alt="Himanshu Sharma avatar" />
+          </div>
+          <div class="identity-meta">
+            <a href="index.html" class="site-name">Himanshu <em>Sharma</em></a>
+            <span class="status-pill">
+              <span class="status-dot"></span>
+              <span id="themeModeLabel">cosmos</span> · blr / del / sf
+            </span>
           </div>
         </div>
+        <div class="header-controls">
+          <button type="button" class="pill-btn theme-switch-btn" id="themeSwitchBtn"
+            title="Switch night / blueberry light theme">
+            <span class="theme-switch-icon" aria-hidden="true">☾</span>
+            <span id="themeSwitchLabel">night</span>
+          </button>
+          <button type="button" class="pill-btn" id="cmdkTrigger" title="Quick jump">
+            <span>jump</span>
+            <kbd>⌘K</kbd>
+          </button>
+        </div>
       </div>
-      <nav>
-        <a href="index.html">[About]</a>
-        <a href="projects.html">[Projects]</a>
-        <a href="articles.html">[Articles]</a>
-        <a href="poetry.html">[Poetry]</a>
-      </nav>
+
+      <div class="tab-rail-wrap">
+        <nav class="tab-rail" aria-label="Primary sections">
+          <a href="index.html" class="file-tab" data-section="space">
+            <span class="tab-prefix">.my</span>
+            <span class="tab-label">SPACE</span>
+          </a>
+          <a href="experience.html" class="file-tab" data-section="experience">
+            <span class="tab-prefix">.my</span>
+            <span class="tab-label">EXPERIENCE</span>
+          </a>
+          <a href="projects.html" class="file-tab" data-section="projects">
+            <span class="tab-prefix">.my</span>
+            <span class="tab-label">PROJECTS</span>
+          </a>
+          <a href="articles.html" class="file-tab file-tab--active" data-section="garden">
+            <span class="tab-prefix">.my</span>
+            <span class="tab-label">GARDEN</span>
+          </a>
+        </nav>
+      </div>
     </header>
 
-    <hr class="header-rule" />
-
-    <main>
-      <div style="text-align: center; margin-top: 120px; margin-bottom: 120px;">
-        <p style="font-size: 15px; color: var(--text); font-style: italic; letter-spacing: 0.5px;">
-          i'm not looking for becoming a slave at the moment.
-        </p>
+    <main class="site-main">
+      <div class="page-header-block">
+        <h1 class="page-title"><em>/</em>resume</h1>
+        <span class="page-aside-note">product · gtm · systems</span>
       </div>
+
+      <div class="resume-actions">
+        <a href="Himanshu_Resume_Product.pdf?v=63" target="_blank" rel="noopener" class="story-toggle-btn">open pdf in new tab ↗</a>
+        <a href="Himanshu_Resume_Product.pdf?v=63" download="Himanshu_Sharma_Resume.pdf" class="story-toggle-btn">download cv ↓</a>
+        <a href="experience.html" class="story-toggle-btn">view .my experience (01-13) →</a>
+      </div>
+
+      <div class="resume-frame-wrap">
+        <iframe class="resume-pdf-frame" src="Himanshu_Resume_Product.pdf?v=63#view=FitH" title="Himanshu Sharma Resume PDF"></iframe>
+      </div>
+
+      <p class="resume-mobile-note">
+        <span>pdf preview may not load on some mobile browsers.</span>
+        <a href="Himanshu_Resume_Product.pdf?v=63" target="_blank" rel="noopener" class="story-toggle-btn">open pdf in new tab ↗</a>
+      </p>
     </main>
 
-    <div class="music-section">
-      <hr style="margin-bottom: 20px;" />
-      <button class="music-toggle" id="musicToggle">music?</button>
-    </div>
+    <footer class="site-footer">
+      <h2 class="footer-headline">
+        more of me, elsewhere.<br />
+        <em>let's talk.</em>
+      </h2>
 
+      <div class="ascii-socials">
+        <a href="mailto:himanshu.resilience@gmail.com" class="ascii-social-link">
+          <span class="micro-label">(EMAIL)</span>
+          <pre class="ascii-art-block" aria-hidden="true">███╗   ███╗
+████╗ ████║
+██╔████╔██║
+██║╚██╔╝██║
+██║ ╚═╝ ██║</pre>
+        </a>
+        <a href="https://github.com/Himanshucosmos" target="_blank" rel="noopener" class="ascii-social-link">
+          <span class="micro-label">(GITHUB)</span>
+          <pre class="ascii-art-block" aria-hidden="true"> ██████╗ ██╗
+██╔════╝ ██║
+██║  ███╗██║
+██║   ██║██║
+╚██████╔╝██║</pre>
+        </a>
+        <a href="https://www.linkedin.com/in/himanshucosmos/" target="_blank" rel="noopener" class="ascii-social-link">
+          <span class="micro-label">(LINKEDIN)</span>
+          <pre class="ascii-art-block" aria-hidden="true">██╗███╗   ██╗
+██║████╗  ██║
+██║██╔██╗ ██║
+██║██║╚██╗██║
+██║██║ ╚████║</pre>
+        </a>
+        <a href="https://x.com/himanshucosmos" target="_blank" rel="noopener" class="ascii-social-link">
+          <span class="micro-label">(X)</span>
+          <pre class="ascii-art-block" aria-hidden="true">██╗  ██╗
+╚██╗██╔╝
+ ╚███╔╝ 
+ ██╔██╗ 
+██╔╝ ██╗</pre>
+        </a>
+        <a href="Himanshu_Resume_Product.pdf?v=63" target="_blank" rel="noopener" class="ascii-social-link">
+          <span class="micro-label">(RESUME)</span>
+          <pre class="ascii-art-block" aria-hidden="true">██████╗ ██╗   ██╗
+██╔════╝██║   ██║
+██║     ██║   ██║
+██║     ╚██╗ ██╔╝
+╚██████╗ ╚████╔╝</pre>
+        </a>
+      </div>
 
+      <div class="footer-bottom-row">
+        <span>Per Aspera, Ad Astra · Himanshu Sharma</span>
+        <div class="footer-garden-links">
+          <a href="books.html">/books</a>
+          <a href="drinks.html">/drinks</a>
+          <a href="taste.html">/taste</a>
+          <a href="log.html">/log</a>
+          <a href="reminders.html">/reminders</a>
+          <a href="poetry.html">/poetry</a>
+        </div>
+      </div>
+    </footer>
   </div>
 
-  <script src="data.js"></script>
-  <script src="theme.js"></script>
-<audio id="bgMusic" preload="auto"></audio>
+  <script src="data.js?v=71"></script>
+  <script src="theme.js?v=69"></script>
 </body>
 
 </html>
