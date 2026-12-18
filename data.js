@@ -778,6 +778,15 @@ function buildExcerpt(body, explicit) {
   return text.slice(0, 180).replace(/\s+\S*$/, '') + '...';
 }
 
+function safeHref(raw) {
+  const s = String(raw || '').trim();
+  if (!s || /^[\x00-\x1f]/.test(s)) return '#';
+  if (/^(javascript|data|vbscript):/i.test(s)) return '#';
+  if (/^https?:\/\//i.test(s) || /^mailto:/i.test(s) || s.startsWith('#')) return s;
+  if (/^[A-Za-z0-9._/-]+(?:\?[A-Za-z0-9._=&%-]+)?(?:#[A-Za-z0-9._-]*)?$/.test(s)) return s;
+  return '#';
+}
+
 function renderInlineMarkdown(escaped) {
   const parts = String(escaped || '').split(/(`[^`]+`)/g);
   return parts.map(part => {
@@ -1357,7 +1366,7 @@ function renderLogList() {
 
   logContainer.innerHTML = visible.map((entry) => {
     const linksHtml = (entry.links || [])
-      .map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`)
+      .map(l => `<a href="${escapeHtml(safeHref(l.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`)
       .join(' · ');
     const textPart = entry.text ? escapeHtml(entry.text) : '';
     const linkPart = linksHtml ? (textPart ? ` ${linksHtml}` : linksHtml) : '';
@@ -1544,6 +1553,7 @@ async function initArticleReader(signal) {
 
 function safeSrc(filename) {
   const s = String(filename || '').trim();
+  if (!s || /^(javascript|data|vbscript):/i.test(s)) return '';
   if (/^https:\/\//i.test(s)) return s;
   const [path, query] = s.split('?');
   const encoded = path.split('/').map(seg => encodeURIComponent(seg)).join('/');
@@ -1786,7 +1796,7 @@ window.initPageData = () => {
   const pageSignal = window._booksAbort.signal;
   if (window.syncScrollLock) window.syncScrollLock();
   // Modals are moved to body so animated or blurred ancestors cannot trap position: fixed.
-  document.querySelectorAll('body > .qs-sheet-backdrop, body > .drink-lightbox-backdrop').forEach(el => el.remove());
+  document.querySelectorAll('body > .qs-sheet-backdrop, body > .drink-lightbox-backdrop, body > .wall-backdrop, body > #wall-popover').forEach(el => el.remove());
 
   // 1. Render Wall of Fame (Home)
   const wallGrid = document.getElementById('wall-grid');
@@ -1804,7 +1814,7 @@ window.initPageData = () => {
         const count = (siteData.ipodTracks || []).length;
         mediaHtml = `
           <div class="wall-ipod-stage">
-            <img${classAttr}${posStyle} src="${safeSrc(item.image)}" alt="${item.title}" loading="lazy" />
+            <img${classAttr}${posStyle} src="${safeSrc(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
             <div class="wall-ipod-lcd" id="gridIpodLcd" aria-hidden="true">
               <div class="wall-ipod-lcd-top">
                 <span class="lcd-state">${count} SONGS</span>
@@ -1814,8 +1824,8 @@ window.initPageData = () => {
             </div>
           </div>`;
       } else if (item.image) {
-        mediaHtml = `<img${classAttr}${posStyle} src="${safeSrc(item.image)}" alt="${item.title}" loading="lazy" />${
-          item.gif ? `<img class="wall-gif" src="${safeSrc(item.gif)}" alt="${item.title} motion" loading="lazy" />` : ''
+        mediaHtml = `<img${classAttr}${posStyle} src="${safeSrc(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />${
+          item.gif ? `<img class="wall-gif" src="${safeSrc(item.gif)}" alt="${escapeHtml(item.title)} motion" loading="lazy" />` : ''
         }`;
       } else {
         mediaHtml = `<div class="wall-glyph">${item.glyph}</div>`;
@@ -2144,9 +2154,9 @@ window.initPageData = () => {
           const clsAttr = classes.length ? ` class="${classes.join(' ')}"` : '';
           const posStyle = !item.gif && item.pos ? ` style="object-position: ${item.pos};"` : '';
           popThumb.classList.toggle('wall-popover-thumb--cutout', Boolean(!item.gif && item.cutout));
-          popThumb.innerHTML = `<img${clsAttr}${posStyle} src="${safeSrc(item.gif || item.image)}" alt="${item.title}" />`;
+          popThumb.innerHTML = `<img${clsAttr}${posStyle} src="${safeSrc(item.gif || item.image)}" alt="${escapeHtml(item.title)}" />`;
         } else {
-          popThumb.innerHTML = `<div class="wall-glyph">${item.glyph}</div>`;
+          popThumb.innerHTML = `<div class="wall-glyph">${escapeHtml(item.glyph)}</div>`;
         }
       }
 

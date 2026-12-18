@@ -79,13 +79,31 @@ function normalizeLines(raw) {
   return lines;
 }
 
+function isSafeHttpUrl(raw) {
+  try {
+    const u = new URL(String(raw || '').trim());
+    return u.protocol === 'https:' || u.protocol === 'http:';
+  } catch (e) {
+    return false;
+  }
+}
+
+function isSafeHttpsUrl(raw) {
+  try {
+    const u = new URL(String(raw || '').trim());
+    return u.protocol === 'https:';
+  } catch (e) {
+    return false;
+  }
+}
+
 function extractImageUrls(raw) {
   const text = String(raw || '');
   const urls = [];
   const seen = new Set();
   const addUrl = (u) => {
     const clean = String(u || '').trim().replace(/^<|>$/g, '');
-    if (!/^https:\/\//i.test(clean)) return;
+    if (!isSafeHttpsUrl(clean)) return;
     if (seen.has(clean)) return;
     seen.add(clean);
     urls.push(clean);
@@ -108,7 +126,7 @@ function extractLogEntry(issue) {
 
   let remaining = body.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/gi, (m, label, url) => {
     const clean = url.trim();
-    if (!seenUrls.has(clean)) {
+    if (isSafeHttpUrl(clean) && !seenUrls.has(clean)) {
       seenUrls.add(clean);
       links.push({ label: label.trim() || clean.replace(/^https?:\/\//i, ''), url: clean });
     }
@@ -117,7 +135,7 @@ function extractLogEntry(issue) {
 
   remaining = remaining.replace(/https?:\/\/[^\s)>\]"']+/gi, (url) => {
     const clean = url.replace(/[.,;!?]+$/, '').trim();
-    if (/^https?:\/\//i.test(clean) && !seenUrls.has(clean)) {
+    if (isSafeHttpUrl(clean) && !seenUrls.has(clean)) {
       seenUrls.add(clean);
       const shortHost = clean.replace(/^https?:\/\/(www\.)?/i, '').split('/')[0];
       links.push({ label: shortHost || 'link', url: clean });
@@ -160,18 +178,26 @@ function extractMediaMeta(raw) {
   return { medium, note: notes.join(' ') };
 }
 
-async function apiGet(path) {
+async function apiGet(pathOrUrl) {
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'sync-writing-script' };
   if (TOKEN) headers.Authorization = `Bearer ${TOKEN}`;
-  const res = await fetch(`${API}${path}`, { headers });
-  if (!res.ok) throw new Error(`GET ${path} failed: ${res.status} ${res.statusText}`);
-  return res.json();
+  const fullUrl = pathOrUrl.startsWith('http') ? pathOrUrl : `${API}${pathOrUrl}`;
+  const res = await fetch(fullUrl, { headers, signal: AbortSignal.timeout(15000) });
+  if (!res.ok) throw new Error(`GET ${fullUrl} failed: ${res.status} ${res.statusText}`);
+  const data = await res.json();
+  return { data, link: res.headers.get('link') || '' };
 }
 
 async function fetchIssues(label) {
-  const path = `/repos/${REPO}/issues?state=open&creator=${encodeURIComponent(OWNER)}&labels=${encodeURIComponent(label)}&per_page=100`;
-  const list = await apiGet(path);
-  return Array.isArray(list) ? list : [];
+  const collected = [];
+  let nextUrl = `/repos/${REPO}/issues?state=open&creator=${encodeURIComponent(OWNER)}&labels=${encodeURIComponent(label)}&per_page=100`;
+  for (let page = 0; page < 10 && nextUrl; page++) {
+    const { data, link } = await apiGet(nextUrl);
+    if (Array.isArray(data)) collected.push(...data);
+    const nextMatch = link.match(/<([^>]+)>;\s*rel="next"/i);
+    nextUrl = nextMatch ? nextMatch[1] : '';
+  }
+  return collected;
 }
 
 function toArticle(issue) {

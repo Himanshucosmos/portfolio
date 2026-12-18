@@ -426,6 +426,8 @@ body {
   [data-theme="light"] .site-footer {
     background-color: rgba(252, 253, 255, 0.95);
     background-image: radial-gradient(circle at 74% 16%, rgba(45, 92, 232, 0.11) 0%, rgba(146, 178, 255, 0.04) 38%, transparent 66%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-left: none;
     border-right: none;
   }
@@ -926,18 +928,20 @@ button {
 }
 
 .site-main > * {
-  animation: pageFadeIn 0.45s ease-out both;
+  animation: pageFadeIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Backdrops must not inherit the fade transform, or fixed centering breaks. */
 .site-main > .qs-sheet-backdrop,
-.site-main > .drink-lightbox-backdrop {
+.site-main > .drink-lightbox-backdrop,
+.site-main > .wall-backdrop,
+.site-main > .wall-popover {
   animation: none;
 }
 
 @keyframes pageFadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 /* ─── Home: Editorial Hero Composition & Celestial ASCII Canvas ─── */

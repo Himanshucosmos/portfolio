@@ -36,6 +36,7 @@ const avatarWrap = document.getElementById('themeToggle');
 const themeSwitchBtn = document.getElementById('themeSwitchBtn');
 
 let vinylIrisRing = null;
+let activeViewTransition = null;
 
 function ensureVinylRing() {
   if (vinylIrisRing && document.body.contains(vinylIrisRing)) return vinylIrisRing;
@@ -100,6 +101,11 @@ function toggleTheme(event) {
     ring.style.height = (maxR * 2) + 'px';
     html.classList.add('vinyl-iris-active');
 
+    if (activeViewTransition) {
+      try { activeViewTransition.skipTransition(); } catch (e) {}
+      activeViewTransition = null;
+    }
+
     let vt;
     try {
       vt = document.startViewTransition(() => {
@@ -111,13 +117,21 @@ function toggleTheme(event) {
       return;
     }
 
-    vt.finished.finally(() => {
-      html.classList.remove('vinyl-iris-active');
-      if (vinylIrisRing) {
-        vinylIrisRing.remove();
-        vinylIrisRing = null;
-      }
-    });
+    activeViewTransition = vt;
+    if (vt.ready && typeof vt.ready.catch === 'function') vt.ready.catch(() => {});
+    if (vt.updateCallbackDone && typeof vt.updateCallbackDone.catch === 'function') vt.updateCallbackDone.catch(() => {});
+    vt.finished
+      .catch(() => {})
+      .finally(() => {
+        if (activeViewTransition === vt) {
+          activeViewTransition = null;
+          html.classList.remove('vinyl-iris-active');
+          if (vinylIrisRing) {
+            vinylIrisRing.remove();
+            vinylIrisRing = null;
+          }
+        }
+      });
   } else {
     applyNext();
   }
@@ -1286,15 +1300,106 @@ function updateActiveTab(url) {
   });
 }
 
-async function loadPage(url) {
+const pjaxHtmlCache = new Map();
+const pjaxInflight = new Map();
+let pjaxController = null;
+let pjaxSeq = 0;
+
+function getCacheKey(url) {
   try {
-    const response = await fetch(url);
-    const htmlText = await response.text();
+    const u = new URL(url, window.location.href);
+    return u.pathname + u.search;
+  } catch (e) {
+    return String(url || '');
+  }
+}
+
+function prefetchPage(url) {
+  if (window.location.protocol === 'file:') return;
+  let resolved;
+  try {
+    resolved = new URL(url, window.location.href);
+  } catch (e) {
+    return;
+  }
+  if (resolved.origin !== window.location.origin) return;
+  if (/\.pdf$/i.test(resolved.pathname)) return;
+  const key = resolved.pathname + resolved.search;
+  if (pjaxHtmlCache.has(key) || pjaxInflight.has(key)) return;
+  if (pjaxInflight.size >= 3) return;
+  const p = fetch(resolved.href, { credentials: 'same-origin' })
+    .then((res) => (res.ok ? res.text() : ''))
+    .then((text) => {
+      if (text) {
+        if (pjaxHtmlCache.size >= 24) {
+          const oldest = pjaxHtmlCache.keys().next().value;
+          if (oldest !== undefined) pjaxHtmlCache.delete(oldest);
+        }
+        pjaxHtmlCache.set(key, text);
+      }
+      return text;
+    })
+    .catch(() => '')
+    .finally(() => {
+      pjaxInflight.delete(key);
+    });
+  pjaxInflight.set(key, p);
+}
+
+async function fetchPageHtml(url, signal) {
+  const key = getCacheKey(url);
+  if (pjaxHtmlCache.has(key)) {
+    return pjaxHtmlCache.get(key);
+  }
+  if (pjaxInflight.has(key)) {
+    const existing = await pjaxInflight.get(key);
+    if (signal && signal.aborted) {
+      const err = new DOMException('Aborted', 'AbortError');
+      throw err;
+    }
+    if (existing) return existing;
+  }
+  const response = await fetch(url, { signal, credentials: 'same-origin' });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  const htmlText = await response.text();
+  if (htmlText) pjaxHtmlCache.set(key, htmlText);
+  return htmlText;
+}
+
+async function loadPage(url) {
+  pjaxSeq += 1;
+  const mySeq = pjaxSeq;
+  if (pjaxController) pjaxController.abort();
+  const controller = new AbortController();
+  pjaxController = controller;
+
+  try {
+    const htmlText = await fetchPageHtml(url, controller.signal);
+    if (controller.signal.aborted || mySeq !== pjaxSeq) return;
+
     const parser = new DOMParser();
     const doc = parser.parseFromString(htmlText, 'text/html');
 
     const newMain = doc.querySelector('main');
     const currentMain = document.querySelector('main');
+
+    if (celestialRaf) {
+      cancelAnimationFrame(celestialRaf);
+      celestialRaf = null;
+    }
+    if (celestialCleanup) {
+      celestialCleanup();
+      celestialCleanup = null;
+    }
+    if (revealObserver) {
+      revealObserver.disconnect();
+      revealObserver = null;
+    }
+    if (blrClockTimer) {
+      clearInterval(blrClockTimer);
+      blrClockTimer = null;
+    }
+
     if (currentMain) {
       const playingVideo = currentMain.querySelector('video');
       if (playingVideo && !playingVideo.paused) playingVideo.pause();
@@ -1303,6 +1408,16 @@ async function loadPage(url) {
     if (portaledPopover) portaledPopover.remove();
     const wallBackdrop = document.getElementById('wallBackdrop');
     if (wallBackdrop) wallBackdrop.classList.remove('open');
+
+    let targetHash = '';
+    try {
+      targetHash = new URL(url, window.location.href).hash || '';
+    } catch (e) {}
+
+    if (!targetHash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
     if (newMain && currentMain) {
       currentMain.innerHTML = newMain.innerHTML;
     }
@@ -1327,7 +1442,10 @@ async function loadPage(url) {
     if (window.initMusicBadge) window.initMusicBadge();
     if (window.syncScrollLock) window.syncScrollLock();
 
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (targetHash) {
+      const targetEl = document.getElementById(targetHash.slice(1));
+      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
     updateScrollProgress();
 
     if (window.__pendingJobsClip) {
@@ -1340,7 +1458,11 @@ async function loadPage(url) {
       }
     }
   } catch (error) {
+    if (error && error.name === 'AbortError') return;
+    if (mySeq !== pjaxSeq) return;
     window.location.href = url;
+  } finally {
+    if (pjaxController === controller) pjaxController = null;
   }
 }
 
@@ -1350,12 +1472,46 @@ function navigateTo(url) {
     return;
   }
   const resolved = new URL(url, window.location.href).href;
-  if (resolved === window.location.href) return;
+  if (resolved === window.location.href) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  updateActiveTab(resolved);
   try {
     window.history.pushState({ url: resolved }, '', resolved);
     loadPage(resolved);
   } catch (e) {
     window.location.href = resolved;
+  }
+}
+
+const onIntentPrefetch = (e) => {
+  const link = e.target && e.target.closest ? e.target.closest('a') : null;
+  if (!link) return;
+  const href = link.getAttribute('href') || '';
+  if (
+    link.hostname === window.location.hostname &&
+    !href.startsWith('#') &&
+    !href.startsWith('mailto:') &&
+    link.target !== '_blank'
+  ) {
+    prefetchPage(link.href);
+  }
+};
+document.body.addEventListener('pointerenter', onIntentPrefetch, { capture: true, passive: true });
+document.body.addEventListener('touchstart', onIntentPrefetch, { capture: true, passive: true });
+document.body.addEventListener('focusin', onIntentPrefetch, { passive: true });
+
+if (window.location.protocol !== 'file:') {
+  const warmPrimaryTabs = () => {
+    document.querySelectorAll('.file-tab').forEach((tab) => {
+      if (tab.href) prefetchPage(tab.href);
+    });
+  };
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(warmPrimaryTabs, { timeout: 1500 });
+  } else {
+    setTimeout(warmPrimaryTabs, 900);
   }
 }
 
