@@ -8,7 +8,8 @@ let musicOn = false;
 
 // Keep the page behind any open modal or sheet from scrolling.
 window.syncScrollLock = function () {
-  const anyOpen = Boolean(document.querySelector('.qs-sheet-backdrop.open, .drink-lightbox-backdrop.open, .cmdk-backdrop.open'));
+  const mobileWallOpen = window.innerWidth <= 720 && Boolean(document.querySelector('#wall-popover.open'));
+  const anyOpen = Boolean(document.querySelector('.qs-sheet-backdrop.open, .drink-lightbox-backdrop.open, .cmdk-backdrop.open')) || mobileWallOpen;
   document.documentElement.classList.toggle('modal-open', anyOpen);
   document.body.classList.toggle('modal-open', anyOpen);
 };
@@ -34,12 +35,92 @@ applyAvatar();
 const avatarWrap = document.getElementById('themeToggle');
 const themeSwitchBtn = document.getElementById('themeSwitchBtn');
 
-function toggleTheme() {
+let vinylIrisRing = null;
+
+function ensureVinylRing() {
+  if (vinylIrisRing && document.body.contains(vinylIrisRing)) return vinylIrisRing;
+  const el = document.createElement('div');
+  el.className = 'vinyl-iris-ring';
+  el.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(el);
+  vinylIrisRing = el;
+  return el;
+}
+
+function toggleTheme(event) {
   const curr = html.getAttribute('data-theme') || 'light';
   const next = THEME_ORDER[(THEME_ORDER.indexOf(curr) + 1) % THEME_ORDER.length];
-  html.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-  updateThemeUI();
+
+  const applyNext = () => {
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateThemeUI();
+  };
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    applyNext();
+    return;
+  }
+
+  const triggerEl = document.getElementById('themeSwitchBtn');
+  let ox = window.innerWidth - 64;
+  let oy = 32;
+  if (event && typeof event.clientX === 'number' && event.clientX > 0) {
+    ox = event.clientX;
+    oy = event.clientY;
+  } else if (triggerEl) {
+    const rect = triggerEl.getBoundingClientRect();
+    ox = rect.left + rect.width / 2;
+    oy = rect.top + rect.height / 2;
+  }
+  const maxR = Math.hypot(Math.max(ox, window.innerWidth - ox), Math.max(oy, window.innerHeight - oy)) + 40;
+  const duration = window.innerWidth <= 720 ? 640 : 780;
+
+  const grooveColor = next === 'light'
+    ? 'rgba(31, 76, 224, 0.54)'
+    : next === 'dusk'
+      ? 'rgba(168, 194, 240, 0.55)'
+      : 'rgba(184, 201, 235, 0.56)';
+  const rimColor = next === 'dark'
+    ? 'rgba(182, 42, 62, 0.78)'
+    : grooveColor;
+
+  if (typeof document.startViewTransition === 'function') {
+    const ring = ensureVinylRing();
+    html.style.setProperty('--vt-x', ox + 'px');
+    html.style.setProperty('--vt-y', oy + 'px');
+    html.style.setProperty('--vt-r', maxR + 'px');
+    html.style.setProperty('--vt-dur', duration + 'ms');
+    html.style.setProperty('--vt-groove', grooveColor);
+    html.style.setProperty('--vt-rim', rimColor);
+    ring.style.left = (ox - maxR) + 'px';
+    ring.style.top = (oy - maxR) + 'px';
+    ring.style.width = (maxR * 2) + 'px';
+    ring.style.height = (maxR * 2) + 'px';
+    html.classList.add('vinyl-iris-active');
+
+    let vt;
+    try {
+      vt = document.startViewTransition(() => {
+        applyNext();
+      });
+    } catch (e) {
+      html.classList.remove('vinyl-iris-active');
+      applyNext();
+      return;
+    }
+
+    vt.finished.finally(() => {
+      html.classList.remove('vinyl-iris-active');
+      if (vinylIrisRing) {
+        vinylIrisRing.remove();
+        vinylIrisRing = null;
+      }
+    });
+  } else {
+    applyNext();
+  }
 }
 
 if (avatarWrap) {
@@ -86,7 +167,7 @@ function updateDynamicFavicon() {
   ctx.beginPath();
   ctx.arc(size / 2, size / 2, size / 2 - 2.5, 0, Math.PI * 2);
   ctx.lineWidth = 4;
-  ctx.strokeStyle = theme === 'dark' ? '#b8c9eb' : theme === 'dusk' ? '#a8c2f0' : '#3d489c';
+  ctx.strokeStyle = theme === 'dark' ? '#b8c9eb' : theme === 'dusk' ? '#a8c2f0' : '#1f4ce0';
   ctx.stroke();
 
   // 4-point star glint (brighter/warm when music is playing)
@@ -106,7 +187,7 @@ function updateDynamicFavicon() {
   ctx.fillStyle = musicOn ? '#c2d6ff' : '#f5f8ff';
   ctx.fill();
   ctx.lineWidth = 1.2;
-  ctx.strokeStyle = theme === 'dark' ? '#16181d' : theme === 'dusk' ? '#262a34' : '#2e1b24';
+  ctx.strokeStyle = theme === 'dark' ? '#16181d' : theme === 'dusk' ? '#262a34' : '#0e1424';
   ctx.stroke();
 
   try {
@@ -432,26 +513,26 @@ window.initCelestialCanvas = function () {
       ? 'rgba(245, 242, 235, '
       : theme === 'dusk'
         ? 'rgba(244, 241, 234, '
-        : 'rgba(46, 27, 36, ';
+        : 'rgba(31, 76, 224, ';
     const peri = theme === 'dark'
       ? 'rgba(196, 212, 242, '
       : theme === 'dusk'
         ? 'rgba(202, 220, 250, '
-        : 'rgba(61, 72, 156, ';
+        : 'rgba(86, 120, 234, ';
     const cobalt = theme === 'dark'
       ? 'rgba(142, 152, 170, '
       : theme === 'dusk'
         ? 'rgba(154, 178, 224, '
-        : 'rgba(84, 70, 114, ';
-    const crimson = isDark ? 'rgba(255, 83, 73, ' : 'rgba(182, 42, 62, ';
+        : 'rgba(42, 53, 82, ';
+    const crimson = isDark ? 'rgba(255, 83, 73, ' : 'rgba(217, 72, 59, ';
     const emerald = isDark ? 'rgba(66, 226, 152, ' : 'rgba(12, 134, 82, ';
     const mechBody = isDark ? '#d9413b' : '#a82336';
     const mechTrim = isDark ? '#f5efe6' : '#fff5f3';
     const mechCore = isDark ? '#42e298' : '#0c8652';
     const mechArmorDark = isDark ? '#252834' : '#322b3e';
-    const crimsonBody = isDark ? '#ff5349' : '#b62a3e';
-    const crimsonHighlight = isDark ? '#ffd8d2' : '#fff0ee';
-    const canopyColor = theme === 'dark' ? '#b8c9eb' : theme === 'dusk' ? '#a8c2f0' : '#3d489c';
+    const crimsonBody = isDark ? '#ff5349' : '#d9483b';
+    const crimsonHighlight = isDark ? '#ffd8d2' : '#fff5f3';
+    const canopyColor = theme === 'dark' ? '#b8c9eb' : theme === 'dusk' ? '#a8c2f0' : '#1f4ce0';
     const flameColor = isDark ? '#ffb86c' : '#e0533c';
 
     const baseCenter = getSphereCenter();
@@ -459,6 +540,15 @@ window.initCelestialCanvas = function () {
     // Orbital departure: sphere recedes upward and contracts gently as the hero scrolls away
     const cy = baseCenter.cy - scrollEff * height * 0.06;
     const R = baseCenter.R * (1 - scrollEff * 0.14);
+
+    if (theme === 'light') {
+      const aura = ctx.createRadialGradient(cx, cy, R * 0.15, cx, cy, R * 2.05);
+      aura.addColorStop(0, 'rgba(31, 76, 224, 0.14)');
+      aura.addColorStop(0.55, 'rgba(146, 178, 255, 0.05)');
+      aura.addColorStop(1, 'rgba(252, 253, 255, 0)');
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, width, height);
+    }
 
     // 1. Twinkling Background Stars (soft rhythmic shimmer while music plays)
     ctx.font = '10px "JetBrains Mono", monospace';
@@ -794,7 +884,7 @@ window.initCelestialCanvas = function () {
       ctx.beginPath();
       ctx.moveTo(noseBase.x, noseBase.y);
       ctx.lineTo(tip.x, tip.y);
-      ctx.strokeStyle = isDark ? '#f5f7fc' : '#2e1b24';
+      ctx.strokeStyle = isDark ? '#f5f7fc' : '#0e1424';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
@@ -1205,6 +1295,14 @@ async function loadPage(url) {
 
     const newMain = doc.querySelector('main');
     const currentMain = document.querySelector('main');
+    if (currentMain) {
+      const playingVideo = currentMain.querySelector('video');
+      if (playingVideo && !playingVideo.paused) playingVideo.pause();
+    }
+    const portaledPopover = document.querySelector('body > #wall-popover');
+    if (portaledPopover) portaledPopover.remove();
+    const wallBackdrop = document.getElementById('wallBackdrop');
+    if (wallBackdrop) wallBackdrop.classList.remove('open');
     if (newMain && currentMain) {
       currentMain.innerHTML = newMain.innerHTML;
     }
@@ -1225,11 +1323,22 @@ async function loadPage(url) {
     if (window.initCelestialCanvas) window.initCelestialCanvas();
     if (window.initScrollReveals) window.initScrollReveals();
     if (window.initHeroMeta) window.initHeroMeta();
+    if (window.initArchiveFilm) window.initArchiveFilm();
     if (window.initMusicBadge) window.initMusicBadge();
     if (window.syncScrollLock) window.syncScrollLock();
 
     window.scrollTo({ top: 0, behavior: 'instant' });
     updateScrollProgress();
+
+    if (window.__pendingJobsClip) {
+      window.__pendingJobsClip = false;
+      const clipCard = document.getElementById('jobsClipCard');
+      const clipVideo = document.getElementById('jobsArchiveVideo');
+      if (clipCard && clipVideo) {
+        clipCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        clipVideo.play().catch(() => {});
+      }
+    }
   } catch (error) {
     window.location.href = url;
   }
@@ -1312,6 +1421,21 @@ updateActiveTab(window.location.href);
     { label: 'Ignite Core Drill (Spiral Galaxy Mode)', hint: 'gurren lagann', run: () => typeof window.toggleSpiralMode === 'function' && window.toggleSpiralMode() },
     { label: 'Play / Pause iPod Classic', hint: 'audio', run: () => typeof window.toggleIpodAudio === 'function' && window.toggleIpodAudio() },
     { label: 'Next Track (iPod Classic)', hint: 'audio', run: () => typeof window.stepIpodAudio === 'function' && window.stepIpodAudio(1) },
+    {
+      label: 'Watch Steve Jobs "Just Ask" Clip (1994)',
+      hint: 'video',
+      run: () => {
+        const card = document.getElementById('jobsClipCard');
+        const video = document.getElementById('jobsArchiveVideo');
+        if (card && video) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          video.play().catch(() => {});
+        } else {
+          window.__pendingJobsClip = true;
+          navigateTo('index.html#jobsClipCard');
+        }
+      }
+    },
     {
       label: 'Toggle Fullscreen',
       hint: 'view',
@@ -1621,6 +1745,33 @@ window.initHeroMeta = function () {
   }
 };
 
+// ─── Archival Film Note (Steve Jobs, "Just Ask", 1994) ───
+window.initArchiveFilm = function () {
+  const video = document.getElementById('jobsArchiveVideo');
+  const trigger = document.getElementById('jobsClipJump');
+  const card = document.getElementById('jobsClipCard');
+  if (!video || !card) return;
+
+  if (!video.dataset.audioWired) {
+    video.dataset.audioWired = '1';
+    video.addEventListener('play', () => {
+      if (typeof window.pauseIpodAudio === 'function') window.pauseIpodAudio();
+      const ipodAudio = document.getElementById('ipodAudio');
+      if (ipodAudio && !ipodAudio.paused) ipodAudio.pause();
+      const dockAudio = document.getElementById('audio') || document.querySelector('audio:not(#ipodAudio)');
+      if (dockAudio && !dockAudio.paused) dockAudio.pause();
+    });
+  }
+
+  if (trigger && !trigger.dataset.clipWired) {
+    trigger.dataset.clipWired = '1';
+    trigger.addEventListener('click', () => {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      video.play().catch(() => {});
+    });
+  }
+};
+
 // ─── Creative Trailing Starlight Cursor & Click Sparkles ───
 (function initCreativeCursor() {
   if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
@@ -1722,6 +1873,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (window.initCelestialCanvas) window.initCelestialCanvas();
   if (window.initScrollReveals) window.initScrollReveals();
   if (window.initHeroMeta) window.initHeroMeta();
+  if (window.initArchiveFilm) window.initArchiveFilm();
   if (window.initMusicBadge) window.initMusicBadge();
   updateScrollProgress();
 });

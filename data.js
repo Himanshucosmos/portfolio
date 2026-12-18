@@ -1845,9 +1845,57 @@ window.initPageData = () => {
     }
     window._wallAbort = new AbortController();
     const { signal } = window._wallAbort;
+    const popoverHome = popover.parentElement;
+    const ensureWallBackdrop = () => {
+      let backdrop = document.getElementById('wallBackdrop');
+      if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.id = 'wallBackdrop';
+        backdrop.className = 'wall-backdrop';
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(backdrop);
+        backdrop.addEventListener('click', (e) => {
+          const badge = document.getElementById('ipodMiniBadge');
+          if (badge && badge.classList.contains('is-visible')) {
+            const r = badge.getBoundingClientRect();
+            const hitBadge = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+            if (hitBadge) {
+              closePopover();
+              if (typeof window.toggleIpodAudio === 'function') window.toggleIpodAudio();
+              return;
+            }
+          }
+          if (popover.classList.contains('open')) closePopover();
+        });
+      }
+      return backdrop;
+    };
+
+    signal.addEventListener('abort', () => {
+      popover.classList.remove('open', 'wall-popover--ipod', 'wall-popover--above');
+      popover.style.left = '';
+      popover.style.top = '';
+      popover.style.removeProperty('--caret-x');
+      const bd = document.getElementById('wallBackdrop');
+      if (bd) bd.classList.remove('open');
+      if (popoverHome && popover.parentElement !== popoverHome) popoverHome.appendChild(popover);
+      if (window.syncScrollLock) window.syncScrollLock();
+    });
 
     const positionPopover = (btn) => {
       if (!btn || !wallSection || !popover.classList.contains('open')) return;
+      if (window.innerWidth <= 720) {
+        popover.style.left = '';
+        popover.style.top = '';
+        popover.style.removeProperty('--caret-x');
+        popover.classList.remove('wall-popover--above');
+        if (popover.parentElement !== document.body) document.body.appendChild(popover);
+        ensureWallBackdrop().classList.add('open');
+        if (window.syncScrollLock) window.syncScrollLock();
+        return;
+      }
+      if (popover.parentElement !== popoverHome && popoverHome) popoverHome.appendChild(popover);
+      ensureWallBackdrop().classList.remove('open');
       const secRect = wallSection.getBoundingClientRect();
       const btnRect = btn.getBoundingClientRect();
       const popRect = popover.getBoundingClientRect();
@@ -1870,12 +1918,23 @@ window.initPageData = () => {
     const closePopover = () => {
       activeCardBtn = null;
       ipodCtrl.onSync = null;
-      popover.classList.remove('open', 'wall-popover--ipod');
+      popover.classList.remove('open', 'wall-popover--ipod', 'wall-popover--above');
+      popOverCleanUp();
+    };
+
+    function popOverCleanUp() {
       popThumb.classList.remove('wall-popover-thumb--ipod', 'wall-popover-thumb--cutout');
       const oldList = popover.querySelector('.ipod-pop-list');
       if (oldList) oldList.remove();
       cards.forEach(el => el.classList.remove('active'));
-    };
+      popover.style.left = '';
+      popover.style.top = '';
+      popover.style.removeProperty('--caret-x');
+      const bd = document.getElementById('wallBackdrop');
+      if (bd) bd.classList.remove('open');
+      if (popoverHome && popover.parentElement !== popoverHome) popoverHome.appendChild(popover);
+      if (window.syncScrollLock) window.syncScrollLock();
+    }
 
     const renderIpodPopover = () => {
       const tracks = siteData.ipodTracks || [];
@@ -2092,6 +2151,10 @@ window.initPageData = () => {
       }
 
       popover.classList.add('open');
+      if (window.innerWidth <= 720) {
+        popover.scrollTop = 0;
+        ensureWallBackdrop().classList.add('open');
+      }
       positionPopover(btn);
       requestAnimationFrame(() => positionPopover(btn));
     };

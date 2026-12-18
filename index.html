@@ -6,7 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Himanshu Sharma - .my SPACE</title>
   <meta name="description" content="Builder, Founder's Office generalist, Rust learner, house DJ. Projects, writing, poetry, and digital garden." />
-  <link rel="stylesheet" href="style.css?v=69" />
+  <link rel="canonical" href="https://www.himanshucosmos.xyz/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Himanshu Sharma" />
+  <meta property="og:title" content="Himanshu Sharma - .my SPACE" />
+  <meta property="og:description" content="Builder, Founder's Office generalist, Rust learner, house DJ. Projects, writing, poetry, and digital garden." />
+  <meta property="og:url" content="https://www.himanshucosmos.xyz/" />
+  <meta property="og:image" content="https://www.himanshucosmos.xyz/og-image.png?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Himanshu Sharma - Per Aspera, Ad Astra" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@himanshucosmos" />
+  <meta name="twitter:creator" content="@himanshucosmos" />
+  <meta name="twitter:title" content="Himanshu Sharma - .my SPACE" />
+  <meta name="twitter:description" content="Builder, Founder's Office generalist, Rust learner, house DJ. Projects, writing, poetry, and digital garden." />
+  <meta name="twitter:image" content="https://www.himanshucosmos.xyz/og-image.png?v=2" />
+  <meta name="theme-color" content="#0f1014" />
+  <link rel="stylesheet" href="style.css?v=88" />
   <link rel="icon" type="image/png" href="favicon-star.png?v=16" />
   <link rel="apple-touch-icon" href="pfp.jpg" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
@@ -96,7 +113,14 @@
         </h1>
         <p class="hero-substatement">
           stay hungry. <em>stay foolish.</em>
-          <span class="hero-quote-attr">steve jobs · whole earth catalog</span>
+          <span class="hero-quote-attr">
+            <span class="hero-quote-source">steve jobs · whole earth catalog</span>
+            <span class="hero-quote-sep" aria-hidden="true">·</span>
+            <button type="button" class="hero-clip-trigger" id="jobsClipJump">
+              <span class="hero-clip-play" aria-hidden="true">▶</span>
+              <span>watch: "just ask" (1994) ↗</span>
+            </button>
+          </span>
         </p>
 
         <div class="role-strip">
@@ -200,9 +224,12 @@
 
         <div class="wall-popover" id="wall-popover" role="region" aria-live="polite">
           <div class="wall-popover-actions">
-            <button type="button" class="wall-popover-nav" data-wall-step="-1" aria-label="Previous item">‹</button>
-            <button type="button" class="wall-popover-nav" data-wall-step="1" aria-label="Next item">›</button>
-            <button type="button" class="wall-popover-close" aria-label="Close card">×</button>
+            <div class="wall-popover-nav-group">
+              <button type="button" class="wall-popover-nav" data-wall-step="-1" aria-label="Previous item">‹</button>
+              <button type="button" class="wall-popover-nav" data-wall-step="1" aria-label="Next item">›</button>
+            </div>
+            <span class="wall-popover-hint" aria-hidden="true"></span>
+            <button type="button" class="wall-popover-close" aria-label="Close card"><span class="wall-popover-close-text">close</span> ×</button>
           </div>
           <div class="wall-popover-thumb"></div>
           <div class="wall-popover-body">
@@ -213,12 +240,32 @@
           </div>
         </div>
       </section>
+
+      <!-- Archival Film Note: Steve Jobs, "Just Ask" (1994) -->
+      <section class="film-note-section" id="jobsClipCard" aria-labelledby="film-note-title">
+        <div class="film-note-card">
+          <div class="film-note-media">
+            <div class="micro-label film-note-label">(ARCHIVE · 1994) · SILICON VALLEY HISTORICAL ASSN.</div>
+            <div class="film-note-frame">
+              <video id="jobsArchiveVideo" class="film-note-video" controls playsinline preload="metadata" poster="media/steve-jobs-poster.jpg">
+                <source src="media/steve-jobs-just-ask.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+          <div class="film-note-copy">
+            <p class="film-note-quote" id="film-note-title">"most people never pick up the phone and call. most people never ask."</p>
+            <p class="film-note-sub">why asking directly - from a 12-year-old calling bill hewlett to leaving home at 18 - stays core to how i work.</p>
+            <a href="https://cal.com/himanshu-cosmos-vqbrmy/30min" target="_blank" rel="noopener noreferrer" class="film-note-cta">pick up the phone -&gt; book 30 min</a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <h2 class="footer-headline">
         more of me, elsewhere.<br />
-        <em>let's talk.</em>
+        <em><a href="https://cal.com/himanshu-cosmos-vqbrmy/30min" target="_blank" rel="noopener noreferrer" class="footer-talk-link">let's talk.</a></em>
+        <a href="https://cal.com/himanshu-cosmos-vqbrmy/30min" target="_blank" rel="noopener noreferrer" class="footer-cal-pill"><span class="cal-live-dot" aria-hidden="true"></span>book 30 min -&gt;</a>
       </h2>
 
       <div class="ascii-socials">
@@ -262,6 +309,14 @@
 ██║     ╚██╗ ██╔╝
 ╚██████╗ ╚████╔╝</pre>
         </a>
+        <a href="https://cal.com/himanshu-cosmos-vqbrmy/30min" target="_blank" rel="noopener noreferrer" class="ascii-social-link">
+          <span class="micro-label">(CAL · 30M)</span>
+          <pre class="ascii-art-block" aria-hidden="true"> ██████╗ █████╗ 
+██╔════╝██╔══██╗
+██║     ███████║
+██║     ██╔══██║
+╚██████╗██║  ██║</pre>
+        </a>
       </div>
 
       <div class="footer-bottom-row">
@@ -279,8 +334,8 @@
   </div>
 
   <!-- Persistent Audio Dock & Album Art -->
-  <script src="data.js?v=71"></script>
-  <script src="theme.js?v=70"></script>
+  <script src="data.js?v=72"></script>
+  <script src="theme.js?v=88"></script>
 </body>
 
 </html>
